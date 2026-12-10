@@ -24,6 +24,30 @@
           "value": "两个极限由有限个初始局面的胜率确定，可对任意有限全奇且最大公因数为 1 的减法集合进行精确的有理数计算。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty set has gcd zero and every odd natural move is positive. The admitted singleton is {1}. At n=0 and all other piles with no legal move, the real probability is zero and the rational signed value is (-1)^n.",
+        "correspondence": {
+          "conclusion": "The target conjoins the real even limit (1 − L)/2, the real odd limit (1 + L)/2, and the equality between the real embedding of the rational mean and L.",
+          "correspondence": "Each clause quotes the frozen README and cites a literal Target.lean fragment. The mean uses the entire range 0 ≤ r < s for each move, and the parity indices in the two filters are 2*n and 2*n+1.",
+          "definitions": "The fixed subtraction set and uniform legal moves induce the two-branch real recurrence. The frozen manuscript then defines a signed real sequence, its weighted prefix mean, and the corresponding rational recurrence and mean.",
+          "hypotheses": "A universal Finset of naturals encodes the finite subtraction set. Odd membership implies positivity, and gcd one implies nonemptiness. The same set is used at every nonnegative pile size.",
+          "reviewer": "site-review-0EBTAiqWmp5Om-_YK8c5vSIfm1JtreoLalxGbiPCdTQ",
+          "scope": "This covers the general all-odd gcd-one problem. The paper treats the alternating coefficient under the simple-root conjecture on pp. 8–9. The unconditional formulas and rational computation are credited to the fixed TrureTuring result.",
+          "source_statement": "The paper specifies the randomized game in §1 and identifies the general all-odd exact-limit gap in §3 on p. 7. The final sentence of §4.1 on p. 9 also proposes particular sets and the complete three-move case."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proof candidate imports Target and the fixed TrureTuring owner module. The original game definitions used by that module match the local definition bodies by text.",
+        "domains": "S is a finite set of natural moves and n is natural. The probability and signed mean lie in the reals. The signed averaging sequence and its prefix mean also have the stated exact rational realization.",
+        "evidence": {
+          "audit_sha256": "635e2ec963af41ceb142ab9d770848ef568463662d49d10bfe6d2c80dead3fb7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "699b264937a345301e64dbae27d8998ac2d8e538b90d247f9452ac084caf2051"
+        },
+        "nonvacuity": "The set {1} satisfies the hypotheses, and gcd-one sets lacking move 1 are included, for example {3,5}. Positive legal moves make each recursion argument smaller and the total prefix denominator strictly positive.",
+        "preparer": "site-publication-7028d60f4a3e91fd62a226ea1d4835fbe784203b",
+        "reviewer": "site-review-0EBTAiqWmp5Om-_YK8c5vSIfm1JtreoLalxGbiPCdTQ",
+        "source_sha256": "c787bb93b7b2f9aad5805dd22527ea51f08eafa14a3fe34b395886de0a72232d",
+        "target_digest": "122691684f18fae1047bddbe397d9010178b21b8f5c8402f6c1c114b13b3f991"
+      },
       "source": {
         "authors": [
           "Nicolás Capitelli",
@@ -35,7 +59,7 @@
         "revision": "7028d60f4a3e91fd62a226ea1d4835fbe784203b",
         "sha256": "c787bb93b7b2f9aad5805dd22527ea51f08eafa14a3fe34b395886de0a72232d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "122691684f18fae1047bddbe397d9010178b21b8f5c8402f6c1c114b13b3f991"
     }
   }
