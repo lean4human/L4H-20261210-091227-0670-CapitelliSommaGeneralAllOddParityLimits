@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091227-0670-CapitelliSommaGeneralAllOddParityLimits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S\\subset\\mathbb Z_{>0}$ be a finite nonempty set of odd integers with $\\gcd S=1$. At a pile of size $n\\ge 0$, a player chooses uniformly among legal subtractions $A_n=\\{s\\in S:0<s\\le n\\}$, and loses when $A_n=\\varnothing$. The next player's winning probability $a_n^S$ is determined by\n\n$$\na_n^S=\\begin{cases}\n0,& A_n=\\varnothing,\\\\\n1-\\dfrac{1}{|A_n|}\\displaystyle\\sum_{s\\in A_n}a_{n-s}^S,& A_n\\ne\\varnothing.\n\\end{cases}\n$$\n\nWhat are the exact limits of the even and odd subsequences for arbitrary such $S$? Define\n\n$$\nb_n=(-1)^n(1-2a_n^S),\\qquad D=\\sum_{s\\in S}s,\\qquad L=\\frac{1}{D}\\sum_{s\\in S}\\sum_{r=0}^{s-1}b_r.\n$$\n\nProve the finite-prefix formulas\n\n$$\n\\lim_{n\\to\\infty}a_{2n}^S=\\frac{1-L}{2},\\qquad\n\\lim_{n\\to\\infty}a_{2n+1}^S=\\frac{1+L}{2}.\n$$\n\nFor an exact rational computation, define $q_n\\in\\mathbb Q$ using the signed averaging recurrence\n\n$$\nq_n=\\begin{cases}\n(-1)^n,& A_n=\\varnothing,\\\\\n\\dfrac{1}{|A_n|}\\displaystyle\\sum_{s\\in A_n}q_{n-s},& A_n\\ne\\varnothing,\n\\end{cases}\n\\qquad L_{\\mathbb Q}=\\frac{1}{D}\\sum_{s\\in S}\\sum_{r=0}^{s-1}q_r.\n$$\n\nShow also that the real embedding of $L_{\\mathbb Q}$ equals $L$. Hence both displayed limits are rational.",
+          "title": "Capitelli–Somma exact parity limits for all-odd randomized subtraction games",
+          "value": "The two limits are determined by finitely many initial winning probabilities and can be computed exactly in rational arithmetic for arbitrary finite all-odd coprime subtraction sets."
+        },
+        "zh": {
+          "statement": "设 $S\\subset\\mathbb Z_{>0}$ 为非空的有限奇数集，且 $\\gcd S=1$。当堆中有 $n\\ge 0$ 枚筹码时，玩家从合法减法步长集合 $A_n=\\{s\\in S:0<s\\le n\\}$ 中等概率选择一步。如果 $A_n=\\varnothing$，该玩家即负。记下一位行动者的胜率为 $a_n^S$，由下列递推确定。\n\n$$\na_n^S=\\begin{cases}\n0,& A_n=\\varnothing,\\\\\n1-\\dfrac{1}{|A_n|}\\displaystyle\\sum_{s\\in A_n}a_{n-s}^S,& A_n\\ne\\varnothing.\n\\end{cases}\n$$\n\n对于任意这样的 $S$，偶数与奇数下标子序列的精确极限分别是多少？定义\n\n$$\nb_n=(-1)^n(1-2a_n^S),\\qquad D=\\sum_{s\\in S}s,\\qquad L=\\frac{1}{D}\\sum_{s\\in S}\\sum_{r=0}^{s-1}b_r.\n$$\n\n证明由有限前缀给出的公式\n\n$$\n\\lim_{n\\to\\infty}a_{2n}^S=\\frac{1-L}{2},\\qquad\n\\lim_{n\\to\\infty}a_{2n+1}^S=\\frac{1+L}{2}.\n$$\n\n为进行精确的有理数计算，使用带符号的平均递推定义 $q_n\\in\\mathbb Q$。\n\n$$\nq_n=\\begin{cases}\n(-1)^n,& A_n=\\varnothing,\\\\\n\\dfrac{1}{|A_n|}\\displaystyle\\sum_{s\\in A_n}q_{n-s},& A_n\\ne\\varnothing,\n\\end{cases}\n\\qquad L_{\\mathbb Q}=\\frac{1}{D}\\sum_{s\\in S}\\sum_{r=0}^{s-1}q_r.\n$$\n\n同时证明 $L_{\\mathbb Q}$ 嵌入实数域后等于 $L$，因此两个极限都是有理数。",
+          "title": "Capitelli–Somma 全奇随机减法游戏的奇偶精确极限",
+          "value": "两个极限由有限个初始局面的胜率确定，可对任意有限全奇且最大公因数为 1 的减法集合进行精确的有理数计算。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nicolás Capitelli",
+          "Francisco Somma"
+        ],
+        "locator": "arXiv:2405.19593v1, §3 opening paragraph, printed and PDF p. 7. §4.1 final sentence, printed and PDF p. 9. Recurrences in §1, pp. 1–2, equations (1)–(2).",
+        "path": "README.md",
+        "prior_credit": "Capitelli and Somma identify the general all-odd exact-limit gap in §3 and propose further exact-limit cases in §4.1. Their Theorem 2.5 addresses two moves, and Theorem 3.2 establishes convergence to 1/2 when a gcd-one subtraction set contains an even move. TrureTuring’s parityLimits_and_rational_prefix at the cited fixed revision supplies both exact limits for every finite all-odd gcd-one set and a rational computation of the common parameter.",
+        "revision": "7028d60f4a3e91fd62a226ea1d4835fbe784203b",
+        "sha256": "c787bb93b7b2f9aad5805dd22527ea51f08eafa14a3fe34b395886de0a72232d"
+      },
+      "state": "preparing",
+      "target_digest": "122691684f18fae1047bddbe397d9010178b21b8f5c8402f6c1c114b13b3f991"
+    }
+  }
 }
