@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set and any set containing zero fail the antecedent. The admissible singleton {1} remains in scope.",
+      "clause": "finite-odd-gcd-one-domain",
+      "conclusion": "Both Tendsto facts and the cast equality follow under the same two hypotheses on the universally bound S.",
+      "definitions": "Finset ℕ is a finite set of naturals, and S.gcd id is the gcd of the natural numbers in that set.",
+      "dependencies": "The finite-set representation, natural oddness, and finite-set gcd use Mathlib under the frozen import.",
+      "hypotheses": "Every member is odd and the gcd is one. Odd natural numbers are positive, and gcd one excludes the empty set.",
+      "nonvacuity": "The finite set {1} has an odd member and gcd one. Sets {3,5} and {1,3,5} provide further admissible sizes.",
+      "quantifiers": "The initial “Let S” and the subsequent “arbitrary such S” quantify over every finite subtraction set satisfying the stated conditions.",
+      "scope_and_credit": "The positive-move domain comes from §1 and the gcd-one general setting from §3 on p. 7 of Capitelli and Somma.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 and every n below the least move, the branch returns zero. For s=n, the predecessor is the valid pile of size zero.",
+      "clause": "legal-moves-and-win-recurrence",
+      "conclusion": "A terminal player has winning probability zero. Otherwise the probability is one minus the mean of the next-position win probabilities.",
+      "definitions": "legalMoves filters by 0 < s and s ≤ n. winProb uses attached elements of that filter and divides by its cardinality.",
+      "dependencies": "Target uses Finset.filter, Finset.attach, finite sums, real division, and the natural termination measure n.",
+      "hypotheses": "Each move removes a positive amount at most n. A move exists exactly when the filtered set is nonempty.",
+      "nonvacuity": "At n=min S the legal set is nonempty, every denominator in that branch is positive, and n-s is strictly smaller.",
+      "quantifiers": "The game definitions apply at each natural pile size n for a fixed finite set S, with the sum indexed by its legal moves.",
+      "scope_and_credit": "Capitelli and Somma give the uniform rule and initial values in §1 on pp. 1–2. The displayed recurrence states those rules for every legal set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.range s includes zero and excludes s. For the eligible singleton {1}, it selects only b at the terminal pile.",
+      "clause": "signed-real-prefix-mean",
+      "conclusion": "The formula identifies L with signedPrefixMean S. The weights count how many move prefixes contain each index.",
+      "definitions": "b is the signed centered transform. signedPrefixMean divides its total prefix sum by the sum of the move sizes cast to ℝ.",
+      "dependencies": "The definition uses the local real winProb and Mathlib finite sums. It has the same body as the pinned signedPrefixMean.",
+      "hypotheses": "An admissible set is nonempty and has positive members, so the real sum of the move sizes is strictly positive.",
+      "nonvacuity": "D counts all prefix terms with their repetitions and is positive for every admissible S.",
+      "quantifiers": "The signed transform is defined at each index. For every s in S its prefix sum contains one term for each r from zero through s−1.",
+      "scope_and_credit": "This finite-prefix normalization is part of the TrureTuring exact-limit solution to the problem in §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subsequence starts at the terminal pile n=0, and a finite initial part is included in the same definition.",
+      "clause": "even-limit",
+      "conclusion": "The even limit is exactly (1−L)/2, with the subtraction sign dictated by the positive sign of (−1)^(2*n).",
+      "definitions": "The function under Tendsto is winProb S at 2*n, and its target neighborhood is centered at (1−L)/2.",
+      "dependencies": "Target uses the natural atTop filter and real neighborhoods. The pinned theorem has this same Tendsto conjunct.",
+      "hypotheses": "The statement takes the same finite all-odd gcd-one conditions as the other conjuncts of wishpool_target_prop.",
+      "nonvacuity": "For S={1} the signed mean is 1 and the even limit is 0, consistent with deterministic play and the stated sign.",
+      "quantifiers": "For every admissible S the natural index n tends to infinity along the subsequence at pile sizes 2*n.",
+      "scope_and_credit": "The paper identifies the general even-limit question in §3 on p. 7. The fixed TrureTuring theorem proves this value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The odd subsequence starts at pile size one. Using 2*n+1 enumerates all nonnegative odd pile sizes in order.",
+      "clause": "odd-limit",
+      "conclusion": "The odd limit is exactly (1+L)/2, with the addition sign dictated by the negative sign of (−1)^(2*n+1).",
+      "definitions": "The function under Tendsto is winProb S at 2*n+1, and its target neighborhood is centered at (1+L)/2.",
+      "dependencies": "Target uses the natural atTop filter and real neighborhoods. The pinned theorem has this same Tendsto conjunct.",
+      "hypotheses": "The statement takes the same finite all-odd gcd-one conditions as the other conjuncts of wishpool_target_prop.",
+      "nonvacuity": "For S={1} the signed mean is 1 and the odd limit is 1, consistent with deterministic play and the stated sign.",
+      "quantifiers": "For every admissible S the natural index n tends to infinity along the subsequence at pile sizes 2*n+1.",
+      "scope_and_credit": "The paper identifies the general odd-limit question in §3 on p. 7. The fixed TrureTuring theorem proves this value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When A_n is empty the terminal branch also applies to odd piles below min S, where q_n is −1.",
+      "clause": "rational-signed-recurrence-and-mean",
+      "conclusion": "Terminal rational values are (−1)^n. Other values are averages of the legal predecessors, and the mean uses denominator D.",
+      "definitions": "signedWinProbRat uses rational division by the legal-move count. signedPrefixMeanRat uses precisely the same prefix weights as L.",
+      "dependencies": "The rational recurrence and mean match the pinned definitions in the owner file at lines 312–319 and 341–342.",
+      "hypotheses": "Every legal predecessor lies strictly below n, and an admissible set gives a positive total prefix denominator.",
+      "nonvacuity": "A nonempty legal set makes its cardinality positive, and the admitted set {1} gives a defined rational mean.",
+      "quantifiers": "For each fixed S the rational sequence is defined at all natural indices. Each prefix sums the rational terms with 0 ≤ r < s.",
+      "scope_and_credit": "The rational signed recurrence and prefix computation are supplied by TrureTuring as part of the solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terminal positions are included in the rational-to-real match. For the singleton {1}, both prefix means equal one.",
+      "clause": "rational-mean-real-cast",
+      "conclusion": "The last conjunct is equality after real embedding. The two affine expressions in the preceding conjuncts are therefore rational.",
+      "definitions": "Lean casts the value of the complete rational quotient to ℝ. The real counterpart is defined using b and the same prefix weights.",
+      "dependencies": "The pinned theorem includes this cast equality directly and the source has the rational-to-real lemma at lines 344–347.",
+      "hypotheses": "The local target assumes odd moves and gcd one. The pinned cast lemma uses oddness to match the signed recurrence.",
+      "nonvacuity": "The mean and its embedding are defined for every admitted set, whose denominator is the positive sum of its moves.",
+      "quantifiers": "For every admitted S the same signedPrefixMeanRat is cast to ℝ and compared with the real prefix mean.",
+      "scope_and_credit": "This exact rational realization belongs to the TrureTuring solution. The source question asks for the two exact parity limits.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "699b264937a345301e64dbae27d8998ac2d8e538b90d247f9452ac084caf2051",
+  "repository": "lean4human/L4H-20261210-091227-0670-CapitelliSommaGeneralAllOddParityLimits",
+  "reviewer_operation": "site-review-0EBTAiqWmp5Om-_YK8c5vSIfm1JtreoLalxGbiPCdTQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the complete admitted game domain, the legal-move and terminal rules, the real signed mean, both exact parity limits, and the rational recurrence, mean and cast equality. Section 1 supplies the rules and §3 identifies the open general all-odd exact-limit question. Section 4.1 includes particular sets and the complete three-move case, both covered by the universal domain. The preceding coefficient calculation on pp. 8–9 assumes Conjecture 3.3. The frozen target uses the unconditional TrureTuring parity-limit theorem. Question 3.4 on nonvanishing and Conjecture 3.3 on root simplicity concern separate assertions.",
+  "source_digest": "c787bb93b7b2f9aad5805dd22527ea51f08eafa14a3fe34b395886de0a72232d",
+  "target_id": "proposition"
+}
